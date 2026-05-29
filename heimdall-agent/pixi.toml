@@ -11,6 +11,7 @@ license = "Apache-2.0"
 test-proc = "mkdir -p build && mojo build -I src -I ../../baldr/src -I ../mojo-http-client/src tests/test_proc.mojo -o build/test_proc && ./build/test_proc"
 test-net = "mkdir -p build && mojo build -I src -I ../../baldr/src -I ../mojo-http-client/src tests/test_net.mojo -o build/test_net && ./build/test_net"
 test-watchlist = "mkdir -p build && mojo build -I src -I ../../baldr/src -I ../mojo-http-client/src tests/test_watchlist.mojo -o build/test_watchlist && ./build/test_watchlist"
+bench-watchlist = "mkdir -p build && mojo build -O3 -I src -I ../../baldr/src -I ../mojo-http-client/src tests/bench_watchlist.mojo -o build/bench_watchlist && ./build/bench_watchlist"
 build = "mkdir -p build && mojo build -I src -I ../../baldr/src -I ../mojo-http-client/src src/agent.mojo -o build/heimdall-agent"
 
 [dependencies]

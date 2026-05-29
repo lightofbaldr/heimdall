@@ -103,6 +103,11 @@ Query inputs are safe: `q`/`severity`/`host_id` are bound SQL parameters;
 
 - **Watchlist engine** — collected command lines are SIMD-scanned (baldr's
   `CpuQueue.find_str`) against patterns like `nc -e`, `/dev/tcp/`, `mimikatz`.
+- **Two parallelism axes that compose** — SIMD scans *within* a core, and
+  `scan_texts_parallel` fans the per-command-line scans *across* cores via
+  `algorithm.parallelize` (one work item per cmdline, race-free private result
+  buckets). Each worker thread runs its own SIMD scan. `pixi run bench-watchlist`
+  measures it: ~16× over the serial scan on a 128-thread host, identical hits.
 - **Latest-snapshot views** — the collector keeps all report history; dashboard
   tables show each host's most recent snapshot (`ts = max(ts)`).
 - **Tailwind JIT on Mojo** — `styles/input.css` uses `@source "../src/*.mojo"`,

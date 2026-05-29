@@ -14,7 +14,7 @@ from client import http_post
 
 from proc import enumerate_pids, read_process
 from net import parse_tcp_table
-from watchlist import WatchPattern, scan_texts
+from watchlist import WatchPattern, scan_texts_parallel
 
 
 def now_epoch() -> Int:
@@ -86,7 +86,7 @@ def build_report(hid: String, ts: Int) raises -> String:
     doc.set(String("connections"), conns^)
 
     var hitsj = JsonValue.from_array(List[JsonValue]())
-    var hits = scan_texts(default_watchlist(), cmdlines)
+    var hits = scan_texts_parallel(default_watchlist(), cmdlines)
     for i in range(len(hits)):
         var h = hits[i].copy()
         var ho = JsonValue.from_object()
