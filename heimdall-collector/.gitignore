@@ -1,0 +1,5 @@
+.pixi/
+build/
+*.mojopkg
+*.db
+node_modules/

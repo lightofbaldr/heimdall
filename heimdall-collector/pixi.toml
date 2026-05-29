@@ -1,0 +1,21 @@
+[workspace]
+authors = ["Light of Baldr LLC"]
+channels = ["https://conda.modular.com/max-nightly", "conda-forge"]
+name = "heimdall-collector"
+description = "heimdall collector — baldr server, SQLite store, HTML dashboard (pure Mojo)."
+platforms = ["linux-aarch64", "linux-64"]
+version = "0.1.0"
+license = "Apache-2.0"
+
+[tasks]
+test-schema = "mkdir -p build && mojo build -I src -I ../../baldr/src -I ../mojo-sqlite/src -Xlinker -lsqlite3 tests/test_schema.mojo -o build/test_schema && ./build/test_schema"
+test-ingest = "mkdir -p build && mojo build -I src -I ../../baldr/src -I ../mojo-sqlite/src -Xlinker -lsqlite3 tests/test_ingest.mojo -o build/test_ingest && ./build/test_ingest"
+test-inventory = "mkdir -p build && mojo build -I src -I ../../baldr/src -I ../mojo-sqlite/src -Xlinker -lsqlite3 tests/test_inventory.mojo -o build/test_inventory && ./build/test_inventory"
+test-views = "mkdir -p build && mojo build -I src -I ../../baldr/src -I ../mojo-sqlite/src -Xlinker -lsqlite3 tests/test_views.mojo -o build/test_views && ./build/test_views"
+build = "mkdir -p build && mojo build -I src -I ../../baldr/src -I ../mojo-sqlite/src -Xlinker -lsqlite3 src/collector.mojo -o build/heimdall-collector"
+css = "bunx @tailwindcss/cli -i styles/input.css -o static/app.css --minify"
+css-watch = "bunx @tailwindcss/cli -i styles/input.css -o static/app.css --watch"
+
+[dependencies]
+mojo = ">=1.0.0b1"
+max = ">=26.2"

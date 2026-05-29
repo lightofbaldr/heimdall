@@ -1,0 +1,16 @@
+[workspace]
+authors = ["Light of Baldr LLC"]
+channels = ["https://conda.modular.com/max-nightly", "conda-forge"]
+name = "mojo-sqlite"
+description = "Pure-Mojo FFI binding to libsqlite3. external_call + AOT link."
+platforms = ["linux-aarch64", "linux-64"]
+version = "0.1.0"
+license = "Apache-2.0"
+
+[tasks]
+test = "mkdir -p build && mojo build -I src -Xlinker -lsqlite3 tests/test_sqlite.mojo -o build/test && ./build/test"
+build = "mkdir -p build && mojo build -Xlinker -lsqlite3 src/sqlite.mojo -o build/sqlite"
+
+[dependencies]
+mojo = ">=1.0.0b1"
+max = ">=26.2"

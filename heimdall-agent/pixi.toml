@@ -1,0 +1,18 @@
+[workspace]
+authors = ["Light of Baldr LLC"]
+channels = ["https://conda.modular.com/max-nightly", "conda-forge"]
+name = "heimdall-agent"
+description = "heimdall agent — proc+net collectors, SIMD watchlist, JSON reporter (pure Mojo)."
+platforms = ["linux-aarch64", "linux-64"]
+version = "0.1.0"
+license = "Apache-2.0"
+
+[tasks]
+test-proc = "mkdir -p build && mojo build -I src -I ../../baldr/src -I ../mojo-http-client/src tests/test_proc.mojo -o build/test_proc && ./build/test_proc"
+test-net = "mkdir -p build && mojo build -I src -I ../../baldr/src -I ../mojo-http-client/src tests/test_net.mojo -o build/test_net && ./build/test_net"
+test-watchlist = "mkdir -p build && mojo build -I src -I ../../baldr/src -I ../mojo-http-client/src tests/test_watchlist.mojo -o build/test_watchlist && ./build/test_watchlist"
+build = "mkdir -p build && mojo build -I src -I ../../baldr/src -I ../mojo-http-client/src src/agent.mojo -o build/heimdall-agent"
+
+[dependencies]
+mojo = ">=1.0.0b1"
+max = ">=26.2"

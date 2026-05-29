@@ -1,0 +1,17 @@
+[workspace]
+authors = ["Light of Baldr LLC"]
+channels = ["https://conda.modular.com/max-nightly", "conda-forge"]
+name = "mojo-http-client"
+description = "Minimal pure-Mojo HTTP/1.1 client. Raw FFI sockets, no external libraries."
+platforms = ["linux-aarch64", "linux-64"]
+version = "0.1.0"
+license = "Apache-2.0"
+
+[tasks]
+# -I src puts src/ on the import path so tests can `from client import ...`.
+test = "mojo run -I src tests/test_client.mojo"
+build = "mkdir -p build && mojo build src/client.mojo -o build/client"
+
+[dependencies]
+mojo = ">=1.0.0b1"
+max = ">=26.2"

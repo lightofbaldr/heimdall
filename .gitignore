@@ -1,0 +1,10 @@
+.pixi/
+build/
+*.mojopkg
+node_modules/
+*.db
+pixi.lock
+# corpus / training material — internal only
+failures.jsonl
+qa_pairs_v0.jsonl
+qa_doc_pairs_v0.jsonl
